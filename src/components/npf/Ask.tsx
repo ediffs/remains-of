@@ -3,11 +3,11 @@ import type { ReactNode } from "react";
 export function Ask({ asker, children }: { asker?: string; children: ReactNode }) {
   const name = asker ?? "anonymous";
   return (
-    <div className="my-4 rounded-xl border-l-4 border-[#ff99c9] bg-[#1b1a36] p-4 shadow-inner">
-      <p className="mb-2 text-sm font-bold text-[#ff99c9]">
+    <div className="box my-4 border-l-8 border-l-acid">
+      <p className="mb-2 text-sm font-black uppercase tracking-wide">
         💌{" "}
         {asker ? (
-          <a href={`https://${asker}.tumblr.com`} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-400">
+          <a href={`https://${asker}.tumblr.com`} target="_blank" rel="noopener noreferrer">
             {name}
           </a>
         ) : (
@@ -15,7 +15,7 @@ export function Ask({ asker, children }: { asker?: string; children: ReactNode }
         )}{" "}
         asked:
       </p>
-      <div className="italic text-gray-200">{children}</div>
+      <div className="italic">{children}</div>
     </div>
   );
 }

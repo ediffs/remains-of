@@ -1,110 +1,42 @@
-import Webring from "@/components/webring";
-import Link from "next/link";
+import Image from "next/image";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Edith's Site",
-    description: "Personal Website & Portfolio."
+    title: "Remains Of",
+    description: "Internet archival."
 };
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen items-center justify-center font-sans bg-linear-to-r from-slate-900 via-blue-900 to-slate-900">
-      <main className="w-full max-w-3xl flex flex-col py-32 px-6 sm:px-12 bg-[#232143]">
+    <div className="flex flex-col items-center justify-center px-4 py-10 sm:py-16">
+      <main className="card w-full max-w-3xl flex flex-col py-16 px-6 sm:px-12">
         <div className="flex flex-col items-center gap-6 sm:items-start sm:text-left">
-          <h1 className="heading text-3xl">
-            About Me
+          <h1 className="heading text-5xl border-b-8 border-acid pb-2">
+            Home
           </h1>
           <p className="body-text max-w-xl">
-            Hi! Welcome to my internet space. Can anybody hear me in here?
+            My name is Finch (like the bird), you may refer to me using she/her but I&apos;m mostly just text on a website so call me what you&apos;d like.
           </p>
-          <p className="body-text max-w-xl">
-            I&apos;m a Computer Science Honours (Co-Op) student, working through my third
-            year at the University of Manitoba.
-          </p>
-          <p className="body-text max-w-xl">
-            I&apos;m currently interested in Media Archival, Software Engineering, and CS education.
-          </p>
-          <p className="body-text max-w-xl">
-            My other passions include video game design,
-            <Link
-              href="https://music.apple.com/ca/playlist/transcendental/pl.u-gxblqext5mzj2od"
-              target="_blank"
-              className="site-link"
-            >
-            &nbsp;music
-            </Link>
-            &nbsp;(indie rock, folk, punk), and advocating for 2SLGBTQIA+ liberation as well as
-            <Link
-              href="https://www.fairvote.ca/fast-facts-on-proportional-representation/"
-              target="_blank"
-              className="site-link"
-            >
-            &nbsp;electoral reform
-            </Link>
-            &nbsp;in Canada.
-          </p>
-          <p className="body-text max-w-md"></p>
-          <h2 className="heading text-2xl">
-            A few &quot;fun&quot; facts about me:
+          <h2 className="heading-sub text-2xl">
+            Purpose
           </h2>
-          <ul className="panel body-text list-inside md:list-disc max-w-2xl w-full">
-            <li>
-              I have been called
-              <Link
-                href="/"
-                className="site-link"
-              >
-                &nbsp;Edith.
-              </Link>
-              &nbsp;(she/her).
-            </li>
-            <li>I am (occasionally) a
-              <Link
-                href="https://ediffs.itch.io/"
-                target="_blank"
-                className="site-link"
-              >
-              &nbsp;video game developer.
-              </Link>
-            </li>
-            <li>
-              I am involved in many club and departmental happenings on campus.
-            </li>
-            <li>
-              You want to know more than that? What, you a cop?
-            </li>
-          </ul>
-          <h2 className="heading text-2xl">
-            Links:
-          </h2>
-          <div className="flex items-center gap-2 flex-col sm:flex-row">
-            <div className="panel flex items-center gap-2">
-              {" "}
-              <Link
-                href="mailto:contact@emarsh.ca"
-                target="_blank"
-                className="site-link site-button"
-              >
-                Email
-              </Link>
-              <Link
-                href="https://github.com/ediffs"
-                target="_blank"
-                className="site-link site-button"
-              >
-                Github
-              </Link>
-              <Link
-                href="https://linkedin.com/in/edith-hohner"
-                target="_blank"
-                className="site-link site-button"
-              >
-                LinkedIn
-              </Link>
-            </div>
-            <Webring></Webring>
-          </div>
+          <p className="body-text max-w-xl">
+            I was raised on the web, and I&apos;m upset by the current state of social media.
+            Fundamentally, I believe that the internet is a place for stories to be told, experiences to be shared.
+          </p>
+          <p className="body-text max-w-xl">
+            An immense amount of creativity is put into telling the most intricate, ridiculous stories using social media.
+            Creativity which is completely WASTED by companies such as Tumblr and Meta,
+            who are racing to the bottom in an attempt to scrub anything creative and meaningful from their respective platforms.
+          </p>
+          <p className="body-text max-w-xl">
+            Not to mention the impact of the mass adoption of LLMs on the freedom of artists,
+            and how non-slop websites are getting increasingly rare leading to the internet feeling like a hollow shell of its former—
+          </p>
+          <Image src="/economy.png" width={600} height={200} alt="Economy line going up." loading="lazy"/>
+          <p className="body-text max-w-xl">
+            Oh my god look! The economy is going up! Never mind!
+          </p>
         </div>
       </main>
     </div>

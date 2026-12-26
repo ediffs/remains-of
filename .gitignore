@@ -47,3 +47,4 @@ public/media/
 
 # backup script
 scripts/backup.sh
+src/components/webring.tsx

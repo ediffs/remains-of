@@ -12,39 +12,39 @@ const dateFmt = new Intl.DateTimeFormat("en-CA", {
 
 export function Post({ post }: { post: PostData }) {
   return (
-  <div className="w-full max-w-4xl sm:px-12 bg-[#232143] p-6 shadow-md">
-    <div className="bg-[#2e2a5a] rounded-xl p-6 shadow-md w-full">
-    <article className="pb-3 post" id={`post-${post.id}`}>
-      <header>
-        <strong className="text-[#f4ecd6] dark:text-[#f4ecd6]">{post.blog}</strong>
-        <Link href={post.url} target="_blank">
-          <time dateTime={new Date(post.timestamp * 1000).toISOString()} className="text-gray-400"> {dateFmt.format(post.timestamp * 1000)}</time>
-        </Link>
-      </header>
+    <div className="w-full max-w-4xl px-4 py-6 sm:px-12">
+      <div className="panel w-full">
+        <article className="post pb-3" id={`post-${post.id}`}>
+          <header>
+            <strong className="font-black uppercase tracking-wide">{post.blog}</strong>
+            <Link href={post.url} target="_blank" className="quiet-link">
+              <time dateTime={new Date(post.timestamp * 1000).toISOString()}> {dateFmt.format(post.timestamp * 1000)}</time>
+            </Link>
+          </header>
 
-      {post.trail.map((t, i) => (
-        <section key={i} className="trail-item">
-          <p className="trail-blog font-bold text-[#f4ecd6] dark:text-[#f4ecd6]">🔄 {t.blog?.name ?? t.broken_blog_name ?? "deleted blog"}</p>
-          <Blocks content={t.content} layout={t.layout} />
-        </section>
-      ))}
+          {post.trail.map((t, i) => (
+            <section key={i} className="trail-item">
+              <p className="trail-blog font-bold">🔄 {t.blog?.name ?? t.broken_blog_name ?? "deleted blog"}</p>
+              <Blocks content={t.content} layout={t.layout} />
+            </section>
+          ))}
 
-      {post.content.length > 0 && (
-        <section className="own-content">
-          {post.trail.length > 0 && <p className="trail-blog font-bold text-[#f4ecd6] dark:text-[#f4ecd6]">{post.blog}</p>}
-          <Blocks content={post.content} layout={post.layout} />
-        </section>
-      )}
+          {post.content.length > 0 && (
+            <section className="own-content">
+              {post.trail.length > 0 && <p className="trail-blog font-bold">{post.blog}</p>}
+              <Blocks content={post.content} layout={post.layout} />
+            </section>
+          )}
 
-      {post.tags.length > 0 && (
-        <footer className="tags text-gray-400">
-          {post.tags.map((t) => {
-            const slug = tagSlug(t);
-            return slug
-              ? <Link key={t} href={`/croakerverse/${slug}`}> #{t}</Link>
-              : <span key={t}> #{t}</span>
-          })}
-        </footer>
+          {post.tags.length > 0 && (
+            <footer className="tags text-gray-400">
+              {post.tags.map((t) => {
+                const slug = tagSlug(t);
+                return slug
+                  ? <Link key={t} href={`/croakerverse/${slug}`} className="quiet-link"> #{t}</Link>
+                  : <span key={t}> #{t}</span>
+              })}
+            </footer>
           )}
         </article>
         {process.env.NODE_ENV === "development" && <ExcludeButton id={post.id} />}

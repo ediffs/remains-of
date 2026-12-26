@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-    --background: #0f172a;
+    --background: black;
     --foreground: #171717;
 }
 
@@ -14,7 +14,7 @@
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --background: #0f172a;
+        --background: black;
         --foreground: #ededed;
     }
 }
@@ -28,28 +28,104 @@ body {
 }
 
 @layer components {
-  /* headings: add text-3xl or text-2xl on the element for the size */
   .heading {
     @apply flex max-w-lg justify-center font-semibold leading-10 tracking-tight text-[#f4ecd6];
   }
 
-  /* paragraph and list text: add a max-w-* on the element */
   .body-text {
     @apply text-lg leading-10 text-[#f4ecd6];
   }
 
-  /* inline pink links that turn cyan on hover and press */
   .site-link {
-    @apply text-[#ff99c9] hover:text-cyan-400 active:text-cyan-400;
+    @apply text-[#ff99c9] hover:text-acid active:text-acid;
   }
 
-  /* the pill look for link buttons (use together with site-link) */
   .site-button {
-    @apply rounded-lg bg-linear-to-br from-indigo-950 to-slate-900 px-4 py-2 shadow-md;
+    @apply rounded-lg px-4 py-2 shadow-md;
   }
 
-  /* the lighter rounded box */
   .panel {
-    @apply rounded-xl bg-[#2e2a5a] p-6 shadow-md;
+    @apply rounded-xl p-6 shadow-md;
+  }
+}
+
+@theme {
+  --color-acid: #39ff14; /* the one green used across the site */
+}
+
+/* NEW: height of the sticky navbar, shared so pages can subtract it */
+:root {
+  --nav-h: 4rem;
+}
+
+@layer components {
+  /* CHANGED: subtracts the navbar so pages don't always scroll */
+  .page-bg {
+    @apply min-h-[calc(100vh-var(--nav-h))] bg-black font-sans text-white;
+  }
+
+  .card {
+    @apply border-4 border-white bg-black shadow-[10px_10px_0_0_#fff];
+  }
+
+  .heading {
+    @apply font-black uppercase leading-none tracking-tight text-white;
+  }
+
+  .heading-sub {
+    @apply flex items-center gap-3 font-black uppercase leading-none tracking-tight text-white;
+  }
+  .heading-sub::before {
+    content: "";
+    background: url("/classic.ico") center / contain no-repeat;
+    @apply inline-block size-6 shrink-0;
+  }
+
+  .body-text {
+    @apply text-lg leading-9 text-white;
+  }
+
+  .site-link {
+    @apply font-bold text-white underline decoration-4 underline-offset-4 transition-colors
+      hover:bg-acid hover:text-black hover:decoration-black
+      active:bg-acid active:text-black
+      focus-visible:bg-acid focus-visible:text-black focus-visible:outline-none;
+  }
+
+  .site-button {
+    @apply border-2 border-white bg-black px-4 py-2 font-black uppercase tracking-wide no-underline
+      shadow-[4px_4px_0_0_#fff] transition
+      hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-acid hover:bg-black hover:text-acid hover:shadow-[6px_6px_0_0_#39ff14]
+      active:translate-x-1 active:translate-y-1 active:bg-black active:text-acid active:shadow-none
+      focus-visible:bg-black focus-visible:text-acid focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-acid;
+  }
+  /* NEW: the navbar button for the page you're on (must stay below .site-button) */
+  .site-button[aria-current="page"] {
+    @apply border-acid bg-acid text-black shadow-[4px_4px_0_0_#fff];
+  }
+
+  .panel {
+    @apply border-2 border-white p-6 shadow-[6px_6px_0_0_#fff];
+  }
+
+  /* NEW: flat outlined box with no shadow (asks, polls, content warning) */
+  .box {
+    @apply border-2 border-white bg-black p-4;
+  }
+
+  /* NEW: quiet gray link for tags and post dates */
+  .quiet-link {
+    @apply text-gray-400 transition-colors hover:text-acid focus-visible:text-acid focus-visible:outline-none;
+  }
+
+  /* NEW: the sticky navbar */
+  .site-nav {
+    @apply sticky top-0 z-50 flex h-(--nav-h) items-center gap-3 overflow-x-auto border-b-4 border-white bg-black px-4;
+  }
+
+  /* NEW: links written inside Tumblr posts (zero specificity so .quiet-link etc. still win).
+     Delete this if your globals.css already styles .post a. */
+  :where(.post) a {
+    @apply font-bold text-white underline decoration-2 underline-offset-4 hover:bg-acid hover:text-black hover:decoration-black;
   }
 }

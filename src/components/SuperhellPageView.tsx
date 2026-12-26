@@ -9,7 +9,7 @@ export function SuperhellPageView() {
   if (!data) notFound();
 
   return (
-    <main className="py-10 flex flex-col min-h-screen items-center justify-center font-sans bg-[url('/hell.jpg')]">
+    <main className="page-bg py-10 flex flex-col items-center justify-center bg-[url('/hell.jpg')]">
       <Image
         width={800}
         height={800}

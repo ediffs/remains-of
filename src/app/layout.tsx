@@ -1,8 +1,7 @@
 import localFont from "next/font/local";
 import "./globals.css";
-import Navbar from "@/components/navbar";
-import { FihProvider } from "@/components/fihContext";
-import FihBox from "@/components/fihBox";
+import SiteNav from "@/components/SiteNav";
+import Snow from "@/components/Snow";
 
 const atkynsonMono = localFont({
   src: "../../public/AtkynsonMonoNerdFontMono-Regular.otf",
@@ -15,18 +14,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${atkynsonMono.variable} ${atkynsonMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
-        <main>
-          <FihProvider>
-            <Navbar />
-            <FihBox />
-            {children}
-          </FihProvider>
-        </main>
+    <html lang="en" className="bg-black">
+      <body className="bg-black">
+        <Snow />
+        {/* everything else sits above the snow */}
+        <div className="relative z-10">
+          <SiteNav />
+          {children}
+        </div>
       </body>
     </html>
   );

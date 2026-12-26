@@ -10,7 +10,7 @@ export function ArcPageView({ arc, n }: { arc: string; n: number }) {
 
   const pageHref = (p: number) => (p === 1 ? `/croakerverse/${arc}` : `/croakerverse/${arc}/page/${p}`);
 
-  // reused at top and bottom
+  // Prev / Next buttons, used at both the top and bottom of the page
   const pager = (
     <>
       {data.page > 1 && (
@@ -25,9 +25,9 @@ export function ArcPageView({ arc, n }: { arc: string; n: number }) {
   );
 
   return (
-    <main className="flex flex-col min-h-screen items-center justify-center font-sans bg-linear-to-r from-indigo-950 via-green-300 to-indigo-950">
+    <main className="flex flex-col items-center justify-center">
       <div className="w-full max-w-3xl px-6 py-8 space-y-6 space-x-10 text-center">
-        <h1 className="pt-12 text-2xl font-bold text-indigo-950 text-balance">{data.arc.title}</h1>
+        <h1 className="heading pt-12 text-3xl text-balance">{data.arc.title}</h1>
         <PageProgress currPage={data.page} finalPage={data.pageCount}></PageProgress>
         <Link
           href={`/croakerverse/`}

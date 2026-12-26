@@ -1,4 +1,4 @@
-# Edith's Site!
+# Remains Of
 
 ## Overview
 
@@ -33,4 +33,3 @@ The main resources I used while creating this website were (in order of usefulne
 * [Next.js Docs](https://nextjs.org/docs) - Not the best documentation but has what you might need for certain tasks.
 
 This site was deployed on Github Pages, with a domain managed by Porkbun.
-# remains-of
