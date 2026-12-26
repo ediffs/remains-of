@@ -93,7 +93,7 @@ body {
   }
 
   .site-button {
-    @apply border-2 border-white bg-black px-4 py-2 font-black uppercase tracking-wide no-underline
+    @apply border-2 border-white bg-black px-4 py-2 font-black uppercase tracking-wide no-underline whitespace-nowrap
       shadow-[4px_4px_0_0_#fff] transition
       hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-acid hover:bg-black hover:text-acid hover:shadow-[6px_6px_0_0_#39ff14]
       active:translate-x-1 active:translate-y-1 active:bg-black active:text-acid active:shadow-none

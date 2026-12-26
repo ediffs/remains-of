@@ -18,7 +18,7 @@ export function SuperhellPageView() {
         alt="Muppet Superhell"
         loading="lazy"
       />
-      <div className="pt-8 py-8 space-y-6 space-x-10">
+      <div className="flex flex-wrap items-center justify-center gap-4 py-8 pt-8">
         <Link
           href={`/croakerverse/`}
           className="site-link site-button text-sm md:text-lg px-3 md:px-4 transition-transform"

@@ -10,9 +10,16 @@ export function ArcPageView({ arc, n }: { arc: string; n: number }) {
 
   const pageHref = (p: number) => (p === 1 ? `/croakerverse/${arc}` : `/croakerverse/${arc}/page/${p}`);
 
-  // Prev / Next buttons, used at both the top and bottom of the page
-  const pager = (
-    <>
+  const pager = (home: boolean) => (
+    <div className="flex flex-wrap items-center justify-center gap-4">
+      {home && (
+        <Link
+          href={`/croakerverse/`}
+          className="site-link site-button text-sm md:text-lg px-3 md:px-4 transition-transform"
+        >
+          Home
+        </Link>
+      )}
       {data.page > 1 && (
         <Link href={pageHref(data.page - 1)} className="site-link site-button">← Prev</Link>
       )}
@@ -21,26 +28,20 @@ export function ArcPageView({ arc, n }: { arc: string; n: number }) {
       ) : data.nextArc ? (
         <Link href={`/croakerverse/${data.nextArc.slug}`} className="site-link site-button">Next Arc →</Link>
       ) : null}
-    </>
+    </div>
   );
 
   return (
-    <main className="flex flex-col items-center justify-center">
-      <div className="w-full max-w-3xl px-6 py-8 space-y-6 space-x-10 text-center">
+    <main className="page-bg flex flex-col items-center justify-center">
+      <div className="w-full max-w-3xl px-6 py-8 space-y-6 text-center">
         <h1 className="heading pt-12 text-3xl text-balance">{data.arc.title}</h1>
         <PageProgress currPage={data.page} finalPage={data.pageCount}></PageProgress>
-        <Link
-          href={`/croakerverse/`}
-          className="site-link site-button text-sm md:text-lg px-3 md:px-4 transition-transform"
-        >
-          Home
-        </Link>
-        {pager}
+        {pager(true)}
       </div>
       {data.posts.map((p) => <Post key={p.id} post={p} />)}
-      <div className="w-full max-w-3xl px-6 py-8 space-y-6 space-x-10 text-center">
+      <div className="w-full max-w-3xl px-6 py-8 space-y-6 text-center">
         <PageProgress currPage={data.page} finalPage={data.pageCount}></PageProgress>
-        {pager}
+        {pager(false)}
       </div>
     </main>
   );
