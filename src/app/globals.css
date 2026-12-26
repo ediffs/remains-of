@@ -28,9 +28,9 @@ body {
 }
 
 @layer components {
-  .heading {
-    @apply flex max-w-lg justify-center font-semibold leading-10 tracking-tight text-[#f4ecd6];
-  }
+    .heading {
+      @apply font-black uppercase leading-none tracking-tight text-white;
+    }
 
   .body-text {
     @apply text-lg leading-10 text-[#f4ecd6];

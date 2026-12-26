@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { arcs } from "@/lib/arcs";
 import type { Metadata } from 'next';
 
@@ -28,10 +29,10 @@ const RESOURCES = [
 
 export default function Croakerverse() {
   return (
-    <main className="flex items-center justify-center px-4 py-10 sm:py-16">
-      <div className="card w-full max-w-3xl py-16 px-6 sm:px-12">
+    <main className="flex items-center justify-center px-2 py-10 sm:px-4 sm:py-16">
+      <div className="card w-full max-w-3xl px-4 py-12 sm:px-12 sm:py-16">
         <div className="flex flex-col items-center gap-6 sm:items-start">
-          <h1 className="heading text-4xl sm:text-5xl border-b-8 border-acid pb-2">
+          <h1 className="heading break-words text-2xl min-[400px]:text-3xl sm:text-5xl border-b-8 border-acid pb-2">
             Croakerverse Archives
           </h1>
           <p className="body-text">
@@ -57,8 +58,8 @@ export default function Croakerverse() {
 
           <h2 className="heading-sub text-3xl">Index</h2>
           {arcs.map((arc) => (
-            <div key={arc.slug} className="panel w-full">
-              <h3 className="text-xl font-black uppercase">
+            <div key={arc.slug} className="panel w-full p-4 sm:p-6">
+              <h3 className="break-words text-xl font-black uppercase">
                 <Link href={`/croakerverse/${arc.slug}`} className="site-link">
                   {arc.title}
                 </Link>
@@ -86,32 +87,37 @@ export default function Croakerverse() {
             A few Croakerverse blogs I enjoyed but didn&apos;t know how to include in my archival were
             {FURTHER_BLOGS.map((b) => (
               <span key={b.name}>
-                <Link href={b.href} target="_blank" className="site-link">&nbsp;{b.name}</Link>
-                ,
+                {" "}
+                <Link href={b.href} target="_blank" className="site-link">{b.name}</Link>,
               </span>
             ))}
-            &nbsp;and of course,
-            <Link href="https://youtu.be/4_pBJ6i71Bk" target="_blank" className="site-link">
-            &nbsp;Bethany Rage
-            </Link>
-            &nbsp;(RIP).
+            {" "}and of course,{" "}
+            <Link href="https://youtu.be/4_pBJ6i71Bk" target="_blank" className="site-link">Bethany Rage</Link>
+            {" "}(RIP).
           </p>
-
           <h2 className="heading-sub text-3xl">Dive Deeper</h2>
           <p className="body-text">
             Here are some more resources if you are interested in diving deeper into The Croakerverse.
           </p>
           <div className="flex w-full flex-col items-center gap-4 sm:flex-row">
             {RESOURCES.map((group, i) => (
-              <div key={i} className="panel flex flex-wrap items-center gap-4">
+              <div key={i} className="panel flex w-full flex-wrap items-center gap-3 p-4 sm:w-auto sm:p-6">
                 {group.map((r) => (
-                  <Link key={r.name} href={r.href} target="_blank" className="site-link site-button">
+                  <Link key={r.name} href={r.href} target="_blank" className="site-link site-button px-3 text-sm sm:px-4 sm:text-lg">
                     {r.name}
                   </Link>
                 ))}
               </div>
             ))}
           </div>
+          <Link
+            href="https://media.remainsof.ca/croakerverse.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block w-full max-w-[500px] transition hover:-translate-x-0.5 hover:-translate-y-0.5 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-acid active:translate-x-1 active:translate-y-1 active:shadow-none"
+          >
+            <Image src="/download.png" alt="Download button." width={500} height={500} className="block h-auto w-full" />
+          </Link>
         </div>
       </div>
     </main>

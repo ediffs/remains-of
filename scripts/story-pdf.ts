@@ -16,6 +16,9 @@ const opt = (n: string, d: string) => {
 const INDEX_PATH = opt("index", "/croakerverse");
 const OUT_DIR = path.resolve(opt("out", "pdf"));
 const SITE_DIR = path.resolve("out");
+const SCALE = Number(opt("scale", "0.75"));   // 1 = full size; smaller fits more on each page
+const IMG_MAX = Number(opt("img-max", "4"));  // tallest an image may be, in inches
+if (!(SCALE >= 0.1 && SCALE <= 2) || !(IMG_MAX > 0)) throw new Error("--scale must be 0.1-2 and --img-max a positive number");
 
 // Printing rules injected into every page: black on white, no navbar/snow/buttons.
 const PRINT_CSS = `
@@ -26,6 +29,10 @@ const PRINT_CSS = `
   .panel, .box, .card { border-width: 1px !important; }
   main { min-height: 0 !important; padding: 0 !important; }
   .heading-sub::before { display: none !important; }
+  /* compact posts */
+  .panel { padding: 0.6rem !important; }
+  div:has(> .panel) { padding: 0.25rem 0 !important; max-width: none !important; }
+  img, video { max-width: 100% !important; max-height: ${IMG_MAX}in !important; width: auto !important; height: auto !important; object-fit: contain; }
   .bg-white { background: #000 !important; }   /* poll result bars */
   .bg-acid  { background: #666 !important; }
 `;
@@ -102,8 +109,8 @@ async function printPage(page: Page, url: string, file: string, first: boolean):
     return a ? (a as HTMLAnchorElement).href : null;
   });
   await page.pdf({
-    path: file, format: "Letter", printBackground: true,
-    margin: { top: "0.6in", bottom: "0.7in", left: "0.6in", right: "0.6in" },
+    path: file, format: "Letter", printBackground: true, scale: SCALE,
+    margin: { top: "0.5in", bottom: "0.6in", left: "0.5in", right: "0.5in" },
   });
   return next;
 }

@@ -32,7 +32,7 @@ export function ArcPageView({ arc, n }: { arc: string; n: number }) {
   );
 
   return (
-    <main className="page-bg flex flex-col items-center justify-center">
+    <main className="flex flex-col items-center justify-center">
       <div className="w-full max-w-3xl px-6 py-8 space-y-6 text-center">
         <h1 className="heading pt-12 text-3xl text-balance">{data.arc.title}</h1>
         <PageProgress currPage={data.page} finalPage={data.pageCount}></PageProgress>

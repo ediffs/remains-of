@@ -16,7 +16,7 @@ export function Post({ post }: { post: PostData }) {
       <div className="panel w-full">
         <article className="post pb-3" id={`post-${post.id}`}>
           <header>
-            <strong className="font-black uppercase tracking-wide">{post.blog}</strong>
+            <strong className="font-black tracking-wide">{post.blog}</strong>
             <Link href={post.url} target="_blank" className="quiet-link">
               <time dateTime={new Date(post.timestamp * 1000).toISOString()}> {dateFmt.format(post.timestamp * 1000)}</time>
             </Link>
